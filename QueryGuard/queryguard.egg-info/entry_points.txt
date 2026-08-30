@@ -1,0 +1,2 @@
+[console_scripts]
+queryguard = queryguard.cli.main:app

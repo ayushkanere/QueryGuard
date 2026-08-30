@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "queryguard"
+version = "0.1.0"
+description = "SQL Injection Risk Scanner & Secure Query Assistant"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "QueryGuard Contributors" }]
+keywords = ["sql-injection", "security", "static-analysis", "sast", "ast"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+    "jinja2>=3.1.0",
+    "tomli>=2.0.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.4.0",
+    "mypy>=1.8.0",
+]
+
+[project.scripts]
+queryguard = "queryguard.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/queryguard"
+Repository = "https://github.com/yourusername/queryguard"
+Issues = "https://github.com/yourusername/queryguard/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["queryguard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+# Run tests with: py -3.13 -m pytest
+
+[tool.ruff]
+target-version = "py39"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = false
+ignore_missing_imports = true
+
+[tool.queryguard]
+# Default QueryGuard configuration for self-scanning
+severity = "low"
+extensions = [".py"]
+ignore_dirs = ["tests", "examples"]
