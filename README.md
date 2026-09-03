@@ -1,5 +1,5 @@
-<img width="1393" height="705" alt="Screenshot 2026-09-03 232111" src="https://github.com/user-attachments/assets/4ea488d4-d8ca-4156-8750-35a5eff8b070" />
-<img width="1411" height="767" alt="Screenshot 2026-09-03 232040" src="https://github.com/user-attachments/assets/b8d40bfa-245c-4dbd-9e87-f7047f62489a" />
+<img width="1152" height="765" alt="Screenshot 2026-09-03 232924" src="https://github.com/user-attachments/assets/fed19c44-5082-4c7b-a9db-4eb1e249ffae" />
+<img width="1151" height="726" alt="Screenshot 2026-09-03 233024" src="https://github.com/user-attachments/assets/60c24951-a0ea-4dee-bc67-99cf1dacbdf8" />
  # QueryGuard 🛡️
 
 **Advanced SQL Injection Risk Scanner** — a self-contained, browser-based static analyzer for detecting SQL injection vulnerabilities in Python source code, powered by a lightweight taint-tracking engine.
