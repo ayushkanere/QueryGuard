@@ -1,44 +1,85 @@
-this repository is QueryGuard — a developer-focused, static application security testing (SAST) tool designed to detect SQL Injection (CWE-89) vulnerabilities in Python source code.
+ # QueryGuard 🛡️
 
-🛡️ What is QueryGuard?
-QueryGuard analyzes Python source code using Abstract Syntax Trees (AST) and intra-procedural taint flow tracking. It traces untrusted external inputs (such as HTTP request parameters or command-line input) down to database query execution sinks (like cursor.execute()), flagging unsafe dynamic SQL constructions before code reaches production.
+**Advanced SQL Injection Risk Scanner** — a self-contained, browser-based static analyzer for detecting SQL injection vulnerabilities in Python source code, powered by a lightweight taint-tracking engine.
 
-Key Features
+No backend, no build step, no dependencies — everything runs client-side in a single HTML file.
 
-AST & Taint Data Flow Analysis: Identifies taint sources (request.args, request.form, input(), etc.) and traces whether they reach SQL execution sinks.
-Detection Rule Suite: Features 6 specialized detection rules in 
+---
 
-queryguard/rules/registry.py
-:
-QG-SQL-001 — SQL String Concatenation: Query built with + operator.
+## Overview
 
-QG-SQL-002 — SQL f-string: Query built using Python f-strings.
+QueryGuard scans Python code for unsafe, dynamically-built SQL queries (string concatenation, f-strings, `.format()`, `%` formatting, etc.), traces how untrusted input flows into a query, and flags the exact line where a database call becomes a risk. It also runs a lightweight SQL grammar check on the queries it finds, so you get security *and* syntax feedback in one pass.
 
-QG-SQL-003 — SQL .format(): Query built using .format().
+Everything happens locally in the browser — no code is ever uploaded or sent to a server.
 
-QG-SQL-004 — SQL % Formatting: Query built using % string formatting.
+## Features
 
-QG-SQL-005 — User Input to SQL (CRITICAL): Confirmed flow of user input into a SQL sink.
+- 🔍 **Taint-Flow Security Engine** — traces user-controlled input from source to SQL sink (`cursor.execute`, etc.) and visualizes the full data-flow path for each finding.
+- 📝 **Single Code Editor Mode** — paste Python code and scan it instantly, with a built-in library of 12 test samples covering common injection patterns (concatenation, f-strings, `.format()`, `%`-formatting, multi-variable taint, multiline queries, JOINs) as well as safe/parameterized examples.
+- 📂 **Multi-File Project Scanner** — drag and drop or select multiple `.py` / `.sql` files for a batch security and syntax audit, summarized in a sortable results table.
+- 🧮 **Security Scoring** — every scan produces a 0–100 security score based on the severity of findings.
+- 🧾 **SQL Syntax Checker** — a custom lexer/parser validates SQL grammar independently of the security scan and reports syntax errors with line/column pointers.
+- 🌐 **Multi-Dialect Support** — Generic SQL, MySQL, Oracle, PostgreSQL, and SQLite.
+- 💾 **Exportable Reports** — export findings as a JSON report, or print/export the full report as HTML/PDF.
+- 🎨 **Dark, Responsive UI** — clean single-page interface with no external UI framework dependencies.
 
-QG-SQL-006 — Dynamic SQL (Unknown Origin): Dynamic query where taint cannot be proven safe.
+## Detection Rules
 
-Multiple Output Formats: Terminal console output with code snippets and remediation steps, machine-readable JSON reports, and visual HTML dashboards.
-CI/CD Ready: Configurable severity thresholds, ignore rules via .queryguardignore, and exit status codes (0 = clean, 1 = findings detected, 2 = error).
+| Rule ID | Severity | Description |
+|---|---|---|
+| `QG-SQL-001` | CRITICAL | User-controlled input reaches a database execution sink via unsafe dynamic string formatting |
+| `QG-SQL-002` | HIGH | Tainted or user-influenced variable interpolated into a SQL statement |
+| `QG-SQL-003` | MEDIUM | Dynamic SQL query constructed with unconfirmed input origin |
+| `QG-SQL-004` | HIGH/MEDIUM | Unsafe string formatting used for SQL creation |
+| `QG-SQL-005` | INFO (safe) | Parameterized query detected (`cursor.execute(query, (params,))`) |
+| `QG-SQL-006` | INFO (safe) | Constant SQL query detected without dynamic input |
+| `QG-SQL-007` | INFO (safe) | Plain SQL structure detected without untrusted input flow |
+| `QG-SYN-001`–`005` | SYNTAX ERROR | Invalid tokens, unbalanced punctuation, missing keywords/identifiers, or malformed statement structure |
 
-📋 Project Structure & Key Files
+## Getting Started
 
+QueryGuard is a single static HTML file — there's nothing to install or build.
 
-pyproject.toml
- — Package configuration, dependencies, and default [tool.queryguard] settings.
+### Run it locally
 
+```bash
+git clone https://github.com/ayushkanere/queryguard.git
+cd queryguard
+```
 
-queryguard/cli/main.py
- — Typer-based CLI interface.
+Then just open `index.html` in your browser (double-click it, or run a quick local server):
 
+```bash
+python -m http.server 8000
+# visit http://localhost:8000
+```
 
-queryguard/rules/registry.py
- — Rule dispatcher & prioritization engine.
+### Host it on GitHub Pages
 
+1. Rename the HTML file to `index.html` (if it isn't already).
+2. Push it to your repository's default branch.
+3. In your repo, go to **Settings → Pages**, set the source to your default branch (root), and save.
+4. Your live scanner will be available at `https://ayushkanere.github.io/queryguard/` (adjust the repo name if you name it differently).
 
-examples/vulnerable_app.py
- — Demonstration script showing vulnerable SQL patterns vs. safe parameterized queries.
+## Usage
+
+1. **Single Code Editor** tab — paste or type Python code, pick a SQL dialect, and click **Scan Code / SQL**. Use the built-in sample buttons to try known vulnerable and safe patterns.
+2. **Multi-File Project Scanner** tab — drag and drop (or select) multiple `.py`/`.sql` files to audit a whole project at once.
+3. **Rules & Engine Limitations** tab — reference for every rule the engine checks, and what the analyzer does and doesn't cover.
+4. Use **Export JSON** or **Print / Export Report** to save your scan results.
+
+## Tech Stack
+
+- Vanilla JavaScript (custom SQL lexer, parser, and taint-analysis engine — no external analysis libraries)
+- HTML5 + CSS3
+- [Inter](https://fonts.google.com/specimen/Inter) & [Fira Code](https://fonts.google.com/specimen/Fira+Code) via Google Fonts
+
+## Limitations
+
+- Performs client-side lexical, grammar, and data-flow analysis only — it does not execute code or connect to a real database engine.
+- Inter-file variable tracking in the batch scanner is best-effort, not exhaustive.
+- Static analysis can produce false positives/negatives; findings should be reviewed by a developer or security auditor before acting on them.
+
+## Contributing
+
+Issues and pull requests are welcome — especially new test samples, additional rule coverage, or improvements to the taint-tracking engine.
