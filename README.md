@@ -17,7 +17,7 @@ Everything happens locally in the browser — no code is ever uploaded or sent t
 -  **Taint-Flow Security Engine** — traces user-controlled input from source to SQL sink (`cursor.execute`, etc.) and visualizes the full data-flow path for each finding.
 -  **Single Code Editor Mode** — paste Python code and scan it instantly, with a built-in library of 12 test samples covering common injection patterns (concatenation, f-strings, `.format()`, `%`-formatting, multi-variable taint, multiline queries, JOINs) as well as safe/parameterized examples.
 - **Multi-File Project Scanner** — drag and drop or select multiple `.py` / `.sql` files for a batch security and syntax audit, summarized in a sortable results table.
-- 🧮 **Security Scoring** — every scan produces a 0–100 security score based on the severity of findings.
+- **Security Scoring** — every scan produces a 0–100 security score based on the severity of findings.
 - 🧾 **SQL Syntax Checker** — a custom lexer/parser validates SQL grammar independently of the security scan and reports syntax errors with line/column pointers.
 - 🌐 **Multi-Dialect Support** — Generic SQL, MySQL, Oracle, PostgreSQL, and SQLite.
 - 💾 **Exportable Reports** — export findings as a JSON report, or print/export the full report as HTML/PDF.
