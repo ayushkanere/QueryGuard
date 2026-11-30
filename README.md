@@ -21,7 +21,7 @@ Everything happens locally in the browser — no code is ever uploaded or sent t
 - **SQL Syntax Checker** — a custom lexer/parser validates SQL grammar independently of the security scan and reports syntax errors with line/column pointers.
 - **Multi-Dialect Support** — Generic SQL, MySQL, Oracle, PostgreSQL, and SQLite.
 - **Exportable Reports** — export findings as a JSON report, or print/export the full report as HTML/PDF.
-- 🎨 **Dark, Responsive UI** — clean single-page interface with no external UI framework dependencies.
+-  **Dark, Responsive UI** — clean single-page interface with no external UI framework dependencies.
 
 ## Detection Rules
 
