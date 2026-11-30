@@ -1,0 +1,73 @@
+/**
+ * QueryGuard — Advanced SQL Injection Risk Scanner
+ * Responsive Layout & Media Queries
+ */
+
+/* Tablets & Small Desktops */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .action-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 480px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+  }
+
+  .tab-btn {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .btn-sample {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .action-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-group .btn-primary,
+  .action-group .btn-secondary,
+  .action-group select {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .finding-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rule-id {
+    margin-left: 0;
+  }
+
+  .file-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

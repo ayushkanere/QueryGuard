@@ -1,0 +1,605 @@
+/**
+ * QueryGuard — Advanced SQL Injection Risk Scanner
+ * UI Component Styles
+ */
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(245, 158, 11, 0.2));
+  border: 1px solid var(--border-danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-danger);
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.header-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.badge-accent {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--text-info);
+  border-color: var(--border-info);
+}
+
+/* Navigation Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+  background: var(--surface-1);
+}
+
+.tab-btn.active {
+  color: var(--text-primary);
+  background: var(--surface-2);
+  border-bottom: 2px solid var(--accent-blue);
+}
+
+/* Section Panels */
+.panel {
+  display: none;
+}
+
+.panel.active {
+  display: block;
+}
+
+/* Sample Selector Grid */
+.sample-section {
+  margin-bottom: 16px;
+}
+
+.sample-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.sample-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-sample {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-sample:hover {
+  background: var(--surface-2);
+  color: var(--text-primary);
+  border-color: var(--border-focus);
+}
+
+.btn-sample.active {
+  background: var(--fill-info);
+  color: var(--text-info);
+  border-color: var(--border-info);
+}
+
+/* Code Editor Container */
+.editor-wrapper {
+  position: relative;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #0d131f;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+textarea#codeEditor {
+  width: 100%;
+  min-height: 260px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 16px;
+  background: transparent;
+  color: var(--text-primary);
+  border: none;
+  resize: vertical;
+  outline: none;
+  tab-size: 4;
+}
+
+/* Action Toolbar */
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.action-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-primary {
+  background: var(--accent-blue);
+  color: #ffffff;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-blue-hover);
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--surface-3);
+}
+
+.scan-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.metric-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+
+.metric-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.metric-value {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Findings Cards */
+.findings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.findings-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.finding-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.finding-card.sev-CRITICAL {
+  border-left: 4px solid var(--text-danger);
+}
+
+.finding-card.sev-HIGH {
+  border-left: 4px solid var(--text-warning);
+}
+
+.finding-card.sev-MEDIUM {
+  border-left: 4px solid var(--text-medium);
+}
+
+.finding-card.sev-LOW {
+  border-left: 4px solid var(--text-muted);
+}
+
+.finding-card.sev-INFO {
+  border-left: 4px solid var(--text-success);
+}
+
+.finding-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.badge-sev {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.badge-sev-CRITICAL {
+  background: var(--fill-danger);
+  color: var(--text-danger);
+  border: 1px solid var(--border-danger);
+}
+
+.badge-sev-HIGH {
+  background: var(--fill-warning);
+  color: var(--text-warning);
+  border: 1px solid var(--border-warning);
+}
+
+.badge-sev-MEDIUM {
+  background: var(--fill-medium);
+  color: var(--text-medium);
+  border: 1px solid var(--border-medium);
+}
+
+.badge-sev-LOW {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.badge-sev-INFO {
+  background: var(--fill-success);
+  color: var(--text-success);
+  border: 1px solid var(--border-success);
+}
+
+.badge-conf {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.rule-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+.finding-title-text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.finding-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+/* Data Flow Visualizer Box */
+.dataflow-box {
+  background: #090d16;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.dataflow-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.df-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+}
+
+.df-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 26px;
+  bottom: -10px;
+  width: 2px;
+  background: var(--border);
+}
+
+.df-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.df-icon.source {
+  background: rgba(245, 158, 11, 0.2);
+  color: var(--text-warning);
+  border: 1px solid var(--border-warning);
+}
+
+.df-icon.propagation {
+  background: rgba(59, 130, 246, 0.2);
+  color: var(--text-info);
+  border: 1px solid var(--border-info);
+}
+
+.df-icon.construction {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--text-danger);
+  border: 1px solid var(--border-danger);
+}
+
+.df-icon.sink {
+  background: rgba(239, 68, 68, 0.3);
+  color: var(--text-danger);
+  border: 1px solid var(--border-danger);
+}
+
+.df-icon.safe {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--text-success);
+  border: 1px solid var(--border-success);
+}
+
+.df-content {
+  padding-bottom: 14px;
+  flex-grow: 1;
+}
+
+.df-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.df-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  background: var(--surface-1);
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-top: 4px;
+  display: inline-block;
+}
+
+/* Code Snippets & Fix Suggestions */
+.snippet-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+pre.code-block {
+  background: #0d131f;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-primary);
+  overflow-x: auto;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+pre.fix-block {
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid var(--border-success);
+  color: var(--text-success);
+}
+
+/* File Upload Box */
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 36px 20px;
+  text-align: center;
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 24px;
+}
+
+.dropzone:hover {
+  border-color: var(--border-focus);
+  background: var(--surface-2);
+}
+
+.dropzone-icon {
+  font-size: 32px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+/* File Batch Table */
+.file-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-1);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.file-table th,
+.file-table td {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.file-table th {
+  background: #0d131f;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.file-table tr:hover {
+  background: var(--surface-2);
+}
+
+/* Rules & Limitations Panel */
+.info-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.info-card h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.info-card p,
+.info-card ul {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.info-card ul {
+  padding-left: 20px;
+  margin-top: 8px;
+}
