@@ -1,4 +1,4 @@
-<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/429748c6-5683-4d45-949c-9cc804869adc" />
+
 <img width="1152" height="765" alt="Screenshot 2026-09-03 232924" src="https://github.com/user-attachments/assets/fed19c44-5082-4c7b-a9db-4eb1e249ffae" />
 <img width="1151" height="726" alt="Screenshot 2026-09-03 233024" src="https://github.com/user-attachments/assets/60c24951-a0ea-4dee-bc67-99cf1dacbdf8" />
  # QueryGuard 🛡️
