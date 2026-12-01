@@ -1,5 +1,6 @@
 # QueryGuard 🛡️
 
+
 **Advanced SQL Injection Risk Scanner** — a self-contained, browser-based static analyzer for detecting SQL injection vulnerabilities in Python source code, powered by a lightweight taint-tracking engine.
 
 No backend, no build step, no dependencies — everything runs client-side in a single HTML file.
