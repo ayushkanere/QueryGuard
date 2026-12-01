@@ -52,7 +52,6 @@ Then just open `index.html` in your browser (double-click it, or run a quick loc
 python -m http.server 8000
 # visit http://localhost:8000
 ```
-
 ### Host it on GitHub Pages
 
 1. Rename the HTML file to `index.html` (if it isn't already).
