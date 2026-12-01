@@ -5,7 +5,6 @@
 No backend, no build step, no dependencies — everything runs client-side in a single HTML file.
 
 ---
-
 ## Overview
 
 QueryGuard scans Python code for unsafe, dynamically-built SQL queries (string concatenation, f-strings, `.format()`, `%` formatting, etc.), traces how untrusted input flows into a query, and flags the exact line where a database call becomes a risk. It also runs a lightweight SQL grammar check on the queries it finds, so you get security *and* syntax feedback in one pass.
