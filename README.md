@@ -3,6 +3,7 @@
 A SQL injection scanner for Python code that runs completely in your browser. It uses a simple taint-tracking engine to check if user input ends up inside a SQL query.
 
 No backend, no build step, no dependencies. It's just one HTML file.
+#https://youtu.be/4DqFNQnv7a4?si=Z0_JL3fYSDNRM60_
 
 ---
 
