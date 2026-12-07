@@ -1,0 +1,154 @@
+/**
+ * QueryGuard — Advanced SQL Injection Risk Scanner
+ * Responsive Layout & Media Queries (Desktop, Laptop, Tablet, Mobile)
+ */
+
+/* Laptops & Medium Screens */
+@media (max-width: 1180px) {
+  .container {
+    padding: 24px 24px 40px;
+  }
+
+  .topbar {
+    padding: 0 24px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  }
+}
+
+/* Tablets & Small Laptops — Off-canvas Minimalist Sidebar */
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+  }
+
+  .main-area {
+    margin-left: 0;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: 0 20px;
+  }
+
+  .container {
+    padding: 20px 20px 36px;
+  }
+
+  .action-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 560px) {
+  .topbar {
+    padding: 0 14px;
+    height: auto;
+    min-height: var(--topbar-height);
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .topbar-title-group {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .topbar-subtitle {
+    display: none;
+  }
+
+  .container {
+    padding: 16px 14px 32px;
+  }
+
+  .sample-section {
+    padding: 14px;
+  }
+
+  .btn-sample {
+    font-size: 11px;
+    padding: 5px 10px;
+  }
+
+  .action-bar {
+    padding: 12px;
+  }
+
+  .action-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-group .btn-primary,
+  .action-group .btn-secondary,
+  .action-group .dialect-select {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .metric-card {
+    padding: 14px;
+  }
+
+  .metric-value {
+    font-size: 20px;
+  }
+
+  .finding-card {
+    padding: 16px;
+  }
+
+  .finding-header-row {
+    align-items: flex-start;
+  }
+
+  .rule-id {
+    margin-left: 0;
+  }
+
+  .finding-meta-bar {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .dropzone {
+    padding: 32px 16px;
+  }
+
+  .batch-detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 360px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
