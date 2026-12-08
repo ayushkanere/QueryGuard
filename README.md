@@ -1,4 +1,5 @@
 # QueryGuard — Advanced SQL Injection Risk Scanner
+
 # https://queryguard-1.onrender.com
 [![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](file:///c:/Users/HP/sql%20queries%20issues/QueryGuard/QueryGuardhtml)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES%20Modules-yellow.svg)](file:///c:/Users/HP/sql%20queries%20issues/QueryGuard/QueryGuardhtml/js/app.js)
